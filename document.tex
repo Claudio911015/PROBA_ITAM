@@ -1,0 +1,179 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usetheme{Madrid}
+
+\title{Introducción a las Opciones de FX}
+\author{}
+\date{\today}
+
+\begin{document}
+	
+	% Portada
+	\begin{frame}
+		\titlepage
+	\end{frame}
+	
+	% Índice
+	\begin{frame}{Índice}
+		\tableofcontents
+	\end{frame}
+	
+	% Sección 1: Introducción a las Opciones
+	\section{Introducción a las Opciones}
+	\begin{frame}{¿Qué es una opción?}
+		\begin{itemize}
+			\item Contrato financiero que da el derecho, pero no la obligación, de comprar o vender un activo subyacente a un precio preestablecido.
+			\item Tipos:
+			\begin{itemize}
+				\item Call (opción de compra): derecho a comprar.
+				\item Put (opción de venta): derecho a vender.
+			\end{itemize}
+		\end{itemize}
+		\begin{block}{Importancia}
+			\begin{itemize}
+				\item Amplia flexibilidad para cobertura y especulación.
+				\item Utilizadas para gestionar riesgos financieros.
+			\end{itemize}
+		\end{block}
+	\end{frame}
+	
+	\begin{frame}{Terminología clave}
+		\begin{itemize}
+			\item \textbf{Precio de ejercicio (Strike Price):} Nivel al que el comprador puede ejercer su derecho.
+			\item \textbf{Fecha de vencimiento (Expiration Date):} Último día para ejercer la opción.
+			\item \textbf{Prima (Premium):} Precio que paga el comprador por la opción.
+			\item \textbf{Activo subyacente (Underlying Asset):} Activo sobre el cual se basa el contrato.
+		\end{itemize}
+	\end{frame}
+	
+	% Sección 2: Opciones Plain Vanilla
+	\section{Opciones Plain Vanilla}
+	\begin{frame}{Definición de Opciones Plain Vanilla}
+		\begin{itemize}
+			\item Opciones estándar sin características adicionales.
+			\item Simples de estructurar y comprender.
+		\end{itemize}
+		\begin{block}{Usos comunes}
+			\begin{itemize}
+				\item Cobertura ante fluctuaciones del tipo de cambio.
+				\item Especulación sobre movimientos de divisas.
+			\end{itemize}
+		\end{block}
+	\end{frame}
+	
+	\begin{frame}{Ejemplo: Opción Call}
+		\begin{itemize}
+			\item Strike: 1.20 EUR/USD.
+			\item Si el tipo de cambio sube por encima de 1.20, se ejerce la opción.
+			\item Ganancia potencial ilimitada; pérdida limitada a la prima pagada.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Payoff de una opción Call}
+		\begin{equation}
+			\text{Payoff} = \max(S_T - K, 0)
+		\end{equation}
+		\begin{itemize}
+			\item $S_T$: Tipo de cambio al vencimiento.
+			\item $K$: Precio de ejercicio.
+		\end{itemize}
+	\end{frame}
+	
+	% Sección 3: Factores que afectan el precio de las opciones
+	\section{Factores que afectan el precio de las opciones}
+	\begin{frame}{Factores clave}
+		\begin{itemize}
+			\item \textbf{Tipo de cambio spot:} Precio actual del mercado.
+			\item \textbf{Volatilidad:} Medida de incertidumbre sobre los movimientos futuros del tipo de cambio.
+			\item \textbf{Tiempo hasta el vencimiento:} A mayor tiempo, mayor valor de la opción.
+			\item \textbf{Tasas de interés:} Afectan el costo de oportunidad de mantener una posición.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Modelo de Black-Scholes para opciones de FX}
+		\begin{equation}
+			C = S_0 e^{-r_f T} N(d_1) - K e^{-r_d T} N(d_2)
+		\end{equation}
+		\begin{itemize}
+			\item $C$: Precio de la opción call.
+			\item $S_0$: Tipo de cambio spot.
+			\item $r_f$: Tasa de interés extranjera.
+			\item $r_d$: Tasa de interés doméstica.
+		\end{itemize}
+	\end{frame}
+	
+	% Sección 4: Estrategias básicas
+	\section{Estrategias básicas}
+	\begin{frame}{Cobertura con opciones}
+		\begin{itemize}
+			\item Empresas usan opciones para mitigar riesgos de tipo de cambio.
+			\item Ejemplo:
+			\begin{itemize}
+				\item Comprar opciones put para proteger ingresos en moneda extranjera.
+			\end{itemize}
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Especulación con opciones}
+		\begin{itemize}
+			\item Apostar por movimientos de mercado.
+			\item Ejemplo:
+			\begin{itemize}
+				\item Comprar una opción call si se espera una apreciación de la divisa.
+			\end{itemize}
+		\end{itemize}
+	\end{frame}
+	
+	% Sección 5: Call Spreads y Opciones Digitales
+	\section{Call Spreads y Opciones Digitales}
+	\begin{frame}{Call Spreads}
+		\begin{itemize}
+			\item Estrategia que combina la compra y venta de dos opciones call con diferentes precios de ejercicio.
+			\item Objetivo: limitar pérdidas y ganancias potenciales.
+		\end{itemize}
+		\begin{block}{Payoff de un Call Spread}
+			\begin{equation}
+				\text{Payoff} = \max(S_T - K_1, 0) - \max(S_T - K_2, 0)
+			\end{equation}
+			\begin{itemize}
+				\item $K_1$: Precio de ejercicio de la opción comprada.
+				\item $K_2$: Precio de ejercicio de la opción vendida.
+			\end{itemize}
+		\end{block}
+	\end{frame}
+	
+	\begin{frame}{Relación entre Call Spreads y Opciones Digitales}
+		\begin{itemize}
+			\item Un call spread estrecho puede aproximar el comportamiento de una opción digital.
+			\item Ejemplo:
+			\begin{itemize}
+				\item Si $K_1$ y $K_2$ están muy cercanos, el payoff del call spread se asemeja al pago fijo de una opción digital.
+			\end{itemize}
+		\end{itemize}
+		\begin{block}{Fórmula de Aproximación}
+			\begin{equation}
+				\text{Payoff Digital} \approx \text{Call Spread con } K_2 \to K_1
+			\end{equation}
+		\end{block}
+	\end{frame}
+	
+	% Conclusiones
+	\section{Conclusiones}
+	\begin{frame}{Conclusiones}
+		\begin{itemize}
+			\item Las opciones de FX son herramientas clave para cobertura y especulación.
+			\item Las opciones plain vanilla son simples y versátiles.
+			\item Las opciones digitales ofrecen pagos fijos con riesgos específicos.
+			\item Los call spreads son una herramienta intermedia que puede aproximar opciones digitales.
+		\end{itemize}
+	\end{frame}
+	
+	% Fin
+	\begin{frame}
+		\centering
+		\Huge{\textbf{Gracias por su atención}}
+	\end{frame}
+	
+\end{document}
+         

@@ -1,0 +1,1126 @@
+\documentclass{beamer}
+
+% Tema de la presentación
+\usetheme{CambridgeUS}
+
+% Paquetes adicionales
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathrsfs}
+\usepackage{pgfplots, tikz}
+\pgfmathdeclarefunction{poiss}{1}{%
+	\pgfmathparse{(#1^x)*exp(-#1)/(x!)}%
+}
+\pgfmathdeclarefunction{expon}{1}{%
+	\pgfmathparse{(#1)*exp(-#1*x)}%
+}
+
+\pgfmathdeclarefunction{gauss}{2}{%
+	\pgfmathparse{1/(#2*sqrt(2*pi))*exp(-((x-#1)^2)/(2*#2^2))}%
+}
+
+
+\renewcommand{\arraystretch}{1.5} % Aumentar el espacio entre filas en un 50%
+
+% Título de la presentación
+\title{Introducción a la Teoría de Probabilidad}
+\author{Claudio Cuevas Pazos}
+\date{\today}
+
+% Contenido de la presentación
+\begin{document}
+	
+	\begin{frame}
+		\titlepage
+	\end{frame}
+	
+	\begin{frame}{Introducción}
+		\frametitle{Introducción a la Teoría de Probabilidad}
+		
+		La Teoría de Probabilidad es una rama de las matemáticas que se ocupa del estudio de eventos aleatorios. Permite modelar, "predecir" y analizar fenómenos inciertos.
+		
+		\begin{itemize}
+			\item \textbf{Definición de Probabilidad}: La probabilidad de un evento es un número real que describe la posibilidad de que ocurra ($\mathbb{P}$).
+			\item \textbf{Espacio Muestral}: Todos los resultados posibles de un experimento aleatorio ($\Omega$)
+			\item \textbf{Espacio de Sucesos}: Conjunto de todos los posibles eventos resultantes de un experimento aleatorio ($\mathscr{F}$).
+			\item \textbf{Eventos}: Subconjuntos del espacio muestral que representan posibles resultados ($E \in \mathscr{F}$).
+		\end{itemize}
+	\end{frame}
+	
+		\begin{frame}{Aplicaciones de la Teoría de Probabilidad}
+		\frametitle{Aplicaciones de la Teoría de Probabilidad}
+		
+		\begin{itemize}
+			\item \textbf{Estadística}: La probabilidad es fundamental en la inferencia estadística y la toma de decisiones basada en datos.
+			\item \textbf{Finanzas}: Se utiliza en el modelado de riesgos, valoración de opciones y estrategias de inversión.
+			\item \textbf{Ingeniería}: Se emplea en el análisis de confiabilidad de sistemas y diseño de experimentos.
+			\item \textbf{Machine Learning}: La probabilidad es esencial en algoritmos de clasificación, regresión y aprendizaje automático.
+			\item \textbf{Ciencias Naturales}: Se utiliza para modelar fenómenos físicos, químicos y biológicos (bioestadística, pruebas de efectividad de un medicamento).
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Medida de probabilidad}
+	\frametitle{Medida de probabilidad}
+	
+	El concepto de probabilidad radica fundamentalmente en la medida que utilicemos para medirla, una medida de probabilidad es una función $\mathbb{P}: \mathscr{F} \Rightarrow \left[0,1 \right]$ que satisface lo siguiente:
+	
+	\begin{itemize}
+		\item $\mathbb{P}(\Omega) = 1$
+		\item $\mathbb{P}(E) \geq 0$, para cualquier $E \in \mathscr{F}$
+		\item Si $A_1, A_2, ... \in \mathscr{F}$ son ajenos dos a dos ($A_n \cap A_m$ = $\emptyset$) para $n \neq m$, entonces $\mathbb{P}\left[\bigcup_{i=1}^{\infty} A_{i}\right] = \sum_{i=1}^{\infty}\mathbb{P}(A_i)$
+	\end{itemize}
+
+Los conceptos mencionados anteriormente son fundamentales para poder definir de una forma consistente una medida de probabilida, 
+
+\end{frame}
+	\begin{frame}{Conceptos básicos}
+		\frametitle{Conceptos básicos de Probabilidad}
+		
+		\begin{itemize}
+			\item \textbf{Regla de Laplace}: Para un espacio muestral equiprobable, la probabilidad de un evento es el cociente entre el número de resultados favorables y el número de resultados posibles.
+			\item \textbf{Probabilidad condicional}: La probabilidad de un evento dado que otro evento ha ocurrido.
+			\item \textbf{Regla de la suma}: La probabilidad de la unión de dos eventos es la suma de sus probabilidades individuales menos la probabilidad de su intersección.
+			\item \textbf{Eventos mutuamente excluyentes}: Dos eventos que no pueden ocurrir al mismo tiempo.
+			\item \textbf{Eventos independientes}: Dos eventos cuyas probabilidades no se ven afectadas por la ocurrencia o no ocurrencia del otro.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Eventos mutuamente excluyentes}
+	Si dos eventos $A$ y $B$ son mutuamente excluyentes ($A\cap B$ = $\emptyset$) se cumple lo siguiente igualdad:
+	
+	\[
+	\mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B)
+	\]
+	
+Es importante mencionar que $\mathbb{P}(A \cup B) \leq 1$, ya que $A \subseteq \Omega$ y $B \subseteq \Omega$.
+\end{frame}
+	
+	\begin{frame}{Independencia}
+		Formalmente, dos eventos $A$ y $B$ son independientes si se cumple la siguiente igualdad:
+		
+		\[
+		\mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B)
+		\]
+		
+		Esta igualdad establece que la probabilidad conjunta de ambos eventos es igual al producto de las probabilidades individuales de cada evento.
+	\end{frame}
+	
+	\begin{frame}{Ejemplo}
+		Supongamos que lanzamos un dado justo dos veces. Consideremos los eventos $A$: "obtener un 3 en el primer lanzamiento" y $B$: "obtener un 5 en el segundo lanzamiento".
+		
+		\vspace{1em}
+		
+		Pdemos calcular la probabilidad de obtener un 3 en el primer lanzamiento ($A$) y un 5 en el segundo lanzamiento ($B$):
+		
+		\[
+		\mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B) = \frac{1}{6} \cdot \frac{1}{6} = \frac{1}{36}
+		\]
+		
+	\end{frame}
+	
+	\begin{frame}{Probabilidad Condicional}
+		La probabilidad condicional es la probabilidad de que ocurra un evento dado que otro evento ya ha ocurrido. Se denota como $P(A | B)$, donde $A$ y $B$ son eventos.
+		
+		\vspace{1em}
+		
+		La probabilidad condicional se calcula utilizando la siguiente fórmula:
+		
+		\[
+		\mathbb{P}(A | B) = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)}
+		\]
+		
+		Esta fórmula establece que la probabilidad condicional de $A$ dado $B$ es igual a la probabilidad conjunta de $A$ y $B$ dividida por la probabilidad de $B$.
+	\end{frame}
+	
+	\begin{frame}{Teorema de Bayes}
+		El teorema de Bayes es una fórmula que nos permite actualizar nuestras creencias sobre un evento dado la evidencia observada. Se puede expresar de la siguiente manera:
+		
+		\[
+		\mathbb{P}(A | B) = \frac{\mathbb{P}(B | A) \cdot \mathbb{P}(A)}{P(B)}
+		\]
+		
+		Donde:
+		\begin{itemize}
+			\item $\mathbb{P}(A | B)$ es la probabilidad de que ocurra el evento $A$ dado que ha ocurrido el evento $B$.
+			\item $\mathbb{P}(B | A)$ es la probabilidad de que ocurra el evento $B$ dado que ha ocurrido el evento $A$.
+			\item $\mathbb{P}(A)$ y $\mathbb{P}(B)$ son las probabilidades marginales de los eventos $A$ y $B$, respectivamente.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Ejemplo}
+	Supongamos que un laboratorio realiza una prueba de sangre con una efectividad del 95\%, es decir,  que la prueba es positiva dado que la enfermedad realmente se presenta. Sin embargo, la prueba arroja "falsos positivos" un 1\% de las veces (Es decir, que la prueba arroja un reaultado positivo cuando no se presentó la enfermedad). Si sabemos que un .5\% de la población tiene dicha enfermedad, ¿Cuál es la probabilidad  de que una persona tenga la enfermedad dado que la prueba salió positiva?
+		
+	\end{frame}
+
+	\begin{frame}{Solución}
+		Sea $D$ el evento tal que una persona tiene realmente la enfermedad, mientras que $E$ es el evento tal que la prueba de sangre sale positiva, con esta información, tenemos lo siguiente:
+		\begin{itemize}
+			\item $\mathbb{P}\left[E | D\right] = 0.95$
+			\item $\mathbb{P}\left[E | D^{c}\right] = 0.01$
+			\item $\mathbb{P}\left[D\right] = 0.005$
+		\end{itemize}
+	\end{frame}
+	
+	
+	\begin{frame}{Variables aleatorias}
+		\begin{itemize}
+			\item Al realizar un experimento aleatorio, normalmente estamos  mayormente interesados por un resultado numérico del resultado. 
+			\item Ej. Al lanzar dos dados, estaríamos interesados en la suma de las caras más que en el resultado de cada una.
+			\item Al lanzar una moneda repetidas veces, estaríamos más interesados en el número de Águilas o Soles resultantes.
+			\item Estas cantidades de interés (o estas funciones \textit{reales}) definidas sobre el espacio muestral son conocidas como \textit{variables aleatorias}.
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}{Ejemplo}
+		Supongamos que en nuestro experimentos lanzamos 3 monedas justas, sea $Y$ ek número de águilas qye aparecen, entonces $Y$ es una variable aleatoria que toma el valor de $0,1,2,3$ con las respectivas probabilidades:
+		\begin{eqnarray*}
+			\mathbb{P}[Y = 0] &=& \mathbb{P}[\{S,S,S\}] = \frac{1}{8} \\
+			\mathbb{P}[Y = 1] &=& \mathbb{P}[\{S,S,A\},\{S,A,S\},\{A,S,S\}] = \frac{3}{8} \\
+			\mathbb{P}[Y = 2] &=& \mathbb{P}[\{A,A,S\},\{A,S,A\},\{A,S,S\}] = \frac{3}{8} \\
+			\mathbb{P}[Y = 3] &=& \mathbb{P}[\{A,A,A\}] = \frac{1}{8}
+		\end{eqnarray*}
+	\end{frame}
+	
+	\begin{frame}{Variables aleatorias  discretas}
+		\begin{itemize}
+			\item Una variable aleatoria discreta puede tomar valores en un conjunto "numerable de datos" (Conjunto que podemos contar con los dedos de las manos).
+			\begin{itemize} 
+			\item Numero de águilas en 5 lanzamientos de moneda
+			\item Número de días nublados en el año
+			\item Número de autos robados
+			\end{itemize}
+			\item Para una variable aleatoria discreta, definimos una función llamada \textit{función de masa de probabilidad} $p_X(a)$ tal que:
+			\begin{equation*}
+				p_X(a) = \mathbb{P}[X=a]
+			\end{equation*}
+			\item La función de masa de probabilidad cumple lo siguiente:
+			\begin{itemize}
+				\item $p_X(x_i) \geq 0$, para $i = 1,2,...$
+				\item $p_X(x) = 0$, para otros valores de $x$.
+				\item $\sum_{I=1}^{\infty}p_X(x_i) = 1$
+			\end{itemize}
+		\end{itemize}
+	\end{frame}
+	
+
+	
+	\begin{frame}{Distribución de probabilidad discreta}
+		La distribución de probabilidad de una variable aleatoria discreta describe la probabilidad de cada posible valor.
+		
+		\begin{table}
+			\centering
+			\begin{tabular}{cc}
+				\hline
+				Valor & Probabilidad \\
+				\hline
+				$x_1$ & $p_1$ \\
+				$x_2$ & $p_2$ \\
+				$\vdots$ & $\vdots$ \\
+				$x_n$ & $p_n$ \\
+				\hline
+			\end{tabular}
+		\end{table}
+	\end{frame}
+	
+	\begin{frame}{Distribución de probabilidad continua}
+		En el caso de las variables aleatorias continuas, la distribución de probabilidad se describe mediante una función de densidad.
+		
+		\[
+		f(x) \geq 0 \quad \text{para todo } x \text{ en el rango de } X
+		\]
+	\end{frame}
+	
+	
+	\begin{frame}{Distribuciones de probabilidad}
+		\frametitle{Distribuciones de probabilidad comunes}
+		
+		\begin{itemize}
+			\item \textbf{Distribución Uniforme}: Todos los resultados son igualmente probables.
+			\item \textbf{Distribución Binomial}: Modela la probabilidad de obtener un número específico de éxitos en una serie de ensayos independientes.
+			\item \textbf{Distribución Normal}: Es una de las distribuciones más importantes y se utiliza para modelar muchos fenómenos naturales y sociales.
+			\item \textbf{Distribución de Poisson}: Modela la probabilidad de ocurrencia de un número de eventos en un intervalo de tiempo o espacio específico.
+			\item \textbf{Distribución Exponencial}: Modela el tiempo entre eventos en un proceso de Poisson.
+			\item \textbf{Distribución de Bernoulli}: Modela la probabilidad de éxito o fracaso en un solo ensayo.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Función de Densidad}
+		\frametitle{Función de Densidad}
+		
+		La función de densidad de una variable aleatoria continua describe la distribución de probabilidades de sus posibles valores. Se denota por $f(x)$.
+		
+		Propiedades de la función de densidad:
+		
+		\begin{itemize}
+			\item $f(x) \geq 0$ para todo $x$ en el dominio de la variable aleatoria.
+			\item $\int_{-\infty}^{\infty} f(x) \, dx = 1$
+		\end{itemize}
+		
+		Ejemplo:
+		
+		Sea $X$ una variable aleatoria continua con función de densidad exponencial:
+		
+		\[
+		f(x) =
+		\begin{cases}
+			\lambda e^{-\lambda x}, & \text{si } x \geq 0 \\
+			0, & \text{si } x < 0
+		\end{cases}
+		\]
+		
+		Donde $\lambda > 0$ es el parámetro de la distribución. La integral de $f(x)$ sobre todo su dominio es igual a 1.
+		
+	\end{frame}
+
+
+	\begin{frame}
+		\frametitle{Distribución Exponencial}
+		\begin{tikzpicture}
+			\begin{axis}[every axis plot post/.append style={
+					mark=none,domain=0:10,samples=50,smooth}, % All plots: from -2:2, 50 samples, smooth, no marks
+				axis x line=center, % no box around the plot, only x and y axis
+				axis y line=left, % the * suppresses the arrow tips
+				enlargelimits=upper,
+				xlabel={$x$},
+				ylabel={$f_{X}(x)$},
+				xlabel style={right},
+				ylabel style={above left},] % extend the axes a bit to the right and top
+				\addplot {expon(0.3)};
+				\addlegendentry{$\lambda = 0.3$}
+				\addplot {expon(0.75)};
+				\addlegendentry{$\lambda = 0.0.75$}
+			\end{axis}
+		\end{tikzpicture}
+	\end{frame}
+		
+	\begin{frame}{Propiedad de Pérdida de Memoria}
+		\begin{block}{Definición}
+			Una variable aleatoria $X$ se dice que tiene la propiedad de pérdida de memoria si para todos los valores $s, t > 0$, se cumple:
+			\[ P(X > s + t | X > s) = P(X > t) \]
+		\end{block}
+		
+		\begin{itemize}
+			\item En el caso de una variable aleatoria exponencial, esta propiedad se cumple.
+			\item La distribución exponencial "olvida" todo su pasado cuando se trata de eventos futuros.
+			\item Esta propiedad es útil en la modelización de procesos en los que la variable aleatoria exhibe un comportamiento de vida útil.
+		\end{itemize}
+	\end{frame}
+	
+	
+	\begin{frame}{Función de Distribución}
+		\frametitle{Función de Distribución}
+		
+		La función de distribución de una variable aleatoria, tanto discreta como continua, proporciona la probabilidad acumulada de que la variable aleatoria tome un valor menor o igual a un cierto valor $x$. Se denota por $F(x)$.
+		
+		Propiedades de la función de distribución:
+		
+		\begin{itemize}
+			\item $F(x) \geq 0$ para todo $x$ en el dominio de la variable aleatoria.
+			\item $\lim_{x \to -\infty} F(x) = 0$ y $\lim_{x \to \infty} F(x) = 1$
+			\item $F(x)$ es no decreciente: si $x_1 < x_2$, entonces $F(x_1) \leq F(x_2)$
+		\end{itemize}
+		
+		Ejemplo:
+		
+		Continuando con el ejemplo anterior de la variable aleatoria $X$ con función de densidad exponencial, la función de distribución $F(x)$ está dada por:
+		
+		\[
+		F(x) =
+		\begin{cases}
+			1 - e^{-\lambda x}, & \text{si } x \geq 0 \\
+			0, & \text{si } x < 0
+		\end{cases}
+		\]
+		
+	\end{frame}
+
+\begin{frame}{Método de la Función Inversa}
+	El método de la función inversa es una técnica para generar variables aleatorias con una distribución específica a partir de una variable aleatoria uniforme.
+	
+	Supongamos que tenemos una variable aleatoria $X$ con una función de distribución acumulada (FDA) $F(x)$ continua y estrictamente creciente en el rango de interés.
+	
+	\begin{enumerate}
+		\item Generamos una variable aleatoria uniforme $U$ en el intervalo $(0, 1)$.
+		\item Aplicamos la función inversa de $F(x)$ a $U$ para obtener la variable aleatoria $Y$ con la distribución deseada:
+		\begin{equation}
+			Y = F^{-1}(U)
+		\end{equation}
+	\end{enumerate}
+\end{frame}
+
+	\begin{frame}{Método de la Función Inversa}
+		Dado que la función de distribución acumulada (FDA) de una variable aleatoria exponencial con parámetro $\lambda$ es:
+		
+		\begin{equation}
+			F(x) = 1 - e^{-\lambda x}
+		\end{equation}
+		
+		Podemos utilizar el método de la función inversa para generar observaciones de esta distribución. El método consiste en tomar una variable aleatoria uniforme $U$ en el intervalo $(0, 1)$ y aplicar la inversa de la FDA para obtener la variable exponencial $X$:
+		
+		\begin{equation}
+			X = F^{-1}(U) = -\frac{1}{\lambda} \ln(1 - U)
+		\end{equation}
+	\end{frame}
+\begin{frame}{Distribución Gamma}
+	La distribución de probabilidad Gamma es una familia de distribuciones continuas con dos parámetros: $\alpha$ y $\beta$. Su función de densidad de probabilidad (FDP) está dada por:
+	
+	\begin{equation}
+		f(x|\lambda, r) = \frac{\lambda^{r}}{\Gamma(r)}x^{r-1}e^{-\lambda x}
+	\end{equation}
+	
+	donde:
+	\begin{itemize}
+	\item $\Gamma(r)$ es la función gamma, definida como $\Gamma(r) = (r - 1)!$ para $r > 0$.
+	\item $x \geq 0$ es la variable aleatoria.
+	\item $r > 0$ es el parámetro de forma.
+	\item $\lambda > 0$ es el parámetro de tasa.
+	\end{itemize}
+\end{frame}
+
+	\begin{frame}{Distribución de Poisson}
+		\begin{block}{Definición}
+			La distribución de Poisson modela el número de eventos que ocurren en un intervalo de tiempo o espacio fijo, dado que los eventos ocurren de manera independiente y a una tasa constante.
+		\end{block}
+		
+		\begin{itemize}
+			\item La distribución de Poisson está determinada por un único parámetro $\lambda$ (lambda), que representa la tasa media de eventos por unidad de tiempo o espacio.
+			\item La función de probabilidad de la distribución de Poisson está dada por:
+			\[ P(X=k) = \frac{e^{-\lambda} \lambda^k}{k!} \quad \text{para } k = 0, 1, 2, \ldots \]
+			
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Propiedades de la Distribución de Poisson}
+		La distribución de Poisson tiene las siguientes propiedades:
+		
+		\begin{itemize}
+			\item La media y la varianza de una variable aleatoria con distribución de Poisson son iguales a $\lambda$.
+			\[ E(X) = \lambda \quad \text{y} \quad Var(X) = \lambda \]
+			\item La distribución de Poisson tiende a ser una buena aproximación de la distribución binomial cuando el número de ensayos es grande y la probabilidad de éxito es pequeña.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Aplicaciones de la Distribución de Poisson}
+		La distribución de Poisson se utiliza en una variedad de aplicaciones, incluyendo:
+		
+		\begin{itemize}
+			\item Modelado de la ocurrencia de llamadas telefónicas en un centro de atención.
+			\item Análisis de la llegada de clientes a un establecimiento.
+			\item Estimación de la frecuencia de accidentes de tráfico en un área determinada.
+			\item Predicción del número de fallos en un sistema informático.
+		\end{itemize}
+	\end{frame}
+	
+	
+		\begin{frame}
+		\frametitle{Distribución Poisson}
+		\begin{tikzpicture}
+			\begin{axis}[
+				axis x line=center,
+				axis y line=center,
+				xtick={0,2,...,19},
+				ytick={0.1,0.2,...,0.4},
+				domain = 0:18,
+				samples = 19,
+				xlabel={$k$},
+				ylabel={$P[k]$},
+				xlabel style={right},
+				ylabel style={above left},
+				ymax=0.5,
+				xmax=20,
+				x post scale=1.4
+				]
+				\addplot+[ycomb,blue,thick] {poiss(1)};
+				\addlegendentry{$\lambda = 1$}
+				\addplot+[ycomb,red,thick] {poiss(5)};
+				\addlegendentry{$\lambda = 5$}
+				\addplot+[ycomb,brown,thick] {poiss(9)};
+				\addlegendentry{$\lambda = 9$};
+			\end{axis}
+		\end{tikzpicture}
+	\end{frame}
+	
+		\begin{frame}
+		\frametitle{Introducción}
+		
+		\begin{block}{Distribución Gaussiana (Normal)}
+			La distribución gaussiana, también conocida como distribución normal, es una de las distribuciones de probabilidad más importantes en estadística. Es ampliamente utilizada debido a sus propiedades y a la aparición frecuente de datos que se distribuyen de manera aproximada a una distribución normal en la naturaleza.
+		\end{block}
+		
+		\begin{itemize}
+			\item La forma de la distribución gaussiana está determinada por dos parámetros: la media ($\mu$) y la desviación estándar ($\sigma$).
+			\item La función de densidad de probabilidad (pdf) de una variable aleatoria con distribución normal se define como:
+			\[ f(x|\mu, \sigma) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(x - \mu)^2}{2\sigma^2}\right) \]
+		\end{itemize}
+		
+	\end{frame}wh
+
+	
+	\begin{frame}{Aplicaciones en la Ciencia de Datos}
+		\begin{itemize}
+			\item Análisis de Datos: La distribución gaussiana se utiliza comúnmente para modelar y comprender la distribución de datos en ciencia de datos. Muchos algoritmos y técnicas estadísticas asumen que los datos siguen una distribución normal.
+			
+			\item Pruebas de Hipótesis: En pruebas estadísticas, la función de distribución gaussiana es fundamental para calcular valores p (p-values) y establecer intervalos de confianza.
+			
+			\item Regresión Lineal: Algunos modelos de regresión lineal suponen que los errores siguen una distribución normal, lo que hace que la función gaussiana sea útil para este propósito (optimización por mínimos cuadrados).
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Aplicaciones en Finanzas}
+		\begin{itemize}
+			\item Valoración de Opciones Financieras: En la teoría de las finanzas, se utilizan modelos basados en la distribución normal para valorar opciones y otros derivados financieros.
+			
+			\item Modelado de Riesgos: La función de distribución gaussiana se emplea en el modelado y la medición de riesgos financieros (VaR).
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Distribución Normal}
+		\begin{tikzpicture}
+		\begin{axis}[every axis plot post/.append style={
+				mark=none,domain=-5:7,samples=50,smooth}, % All plots: from -2:2, 50 samples, smooth, no marks
+			axis x line=center, % no box around the plot, only x and y axis
+			axis y line=left, % the * suppresses the arrow tips
+			enlargelimits=upper,
+			xlabel={$x$},
+			ylabel={$f_{X}(x)$},
+			xlabel style={right},
+			ylabel style={above left},] % extend the axes a bit to the right and top
+			\addplot {gauss(0,1)};
+			\addlegendentry{$\mu = 0$, $\sigma = 1.0$}
+			\addplot {gauss(1,1.75)};
+			\addlegendentry{$\mu = 1$, $\sigma = 1.75$}
+		\end{axis}
+	\end{tikzpicture}
+	\end{frame}
+	
+
+	
+	\begin{frame}
+		\frametitle{Propiedades de la Distribución Gaussiana}
+		
+		\begin{block}{Simetría}
+			La distribución gaussiana es simétrica alrededor de su media ($\mu$). Esto significa que la mitad de la curva está a la izquierda y la otra mitad a la derecha de la media, con una forma de campana.
+		\end{block}
+		
+		\begin{block}{Media y Moda}
+			La media ($\mu$) y la moda de la distribución gaussiana son iguales y se encuentran en el centro de la campana.
+		\end{block}
+		
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Propiedades de la Distribución Gaussiana (Continuación)}
+		
+			\begin{block}{Desviación Estándar}
+			La desviación estándar ($\sigma$) controla la dispersión de los datos alrededor de la media. Una desviación estándar mayor implica una campana más ancha y plana, mientras que una desviación estándar menor produce una campana más alta y puntiaguda.
+		\end{block}
+		
+		\begin{block}{Regla Empírica (68-95-99.7)}
+			En una distribución gaussiana, aproximadamente:
+			\begin{itemize}
+				\item El 68\% de los datos se encuentran dentro de una desviación estándar ($\sigma$) de la media ($\mu$).
+				\item El 95\% de los datos se encuentran dentro de dos desviaciones estándar ($2\sigma$) de la media ($\mu$).
+				\item El 99.7\% de los datos se encuentran dentro de tres desviaciones estándar ($3\sigma$) de la media ($\mu$).
+			\end{itemize}
+		\end{block}
+		
+	\end{frame}
+	\begin{frame}
+			\begin{block}{Transformaciones Lineales}
+			Las transformaciones lineales de una distribución gaussiana también siguen una distribución gaussiana. Si $X$ sigue una distribución normal con media $\mu$ y desviación estándar $\sigma$, entonces $aX + b$ también sigue una distribución normal con media $a\mu + b$ y desviación estándar $|a|\sigma$.
+		\end{block}
+	\end{frame}
+	\begin{frame}{Esperanza de una Variable Aleatoria}
+		\frametitle{Esperanza}
+		
+		La esperanza de una variable aleatoria es una medida de tendencia central que representa su valor promedio. Se denota por $\mathbb{E}[X]$.
+		
+		Propiedades de la esperanza:
+		
+		\begin{itemize}
+			\item Linealidad: $\mathbb{E}[aX + bY] = a\mathbb{E}[X] + b\mathbb{E}[Y]$
+			\item Constante: $\mathbb{E}[c] = c$
+			\item Monotonía: Si $X \leq Y$, entonces $\mathbb{E}[X] \leq \mathbb{E}[Y]$
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}
+		Ejemplo:
+		
+		Sea $X$ una variable aleatoria con función de densidad:
+		
+		\[
+		f(x) =
+		\begin{cases}
+			\frac{1}{2}, & \text{si } x = 0 \\
+			\frac{1}{6}, & \text{si } x = 1 \\
+			\frac{1}{3}, & \text{si } x = 2 \\
+			0, & \text{en otros casos}
+		\end{cases}
+		\]
+		
+		Calculemos $\mathbb{E}[X]$:
+		
+		\[
+		\mathbb{E}[X] = 0 \cdot \frac{1}{2} + 1 \cdot \frac{1}{6} + 2 \cdot \frac{1}{3} = \frac{5}{6}
+		\]
+	\end{frame}
+	
+	\begin{frame}{Varianza de una Variable Aleatoria}
+		\frametitle{Varianza}
+		
+		La varianza de una variable aleatoria mide la dispersión de sus valores alrededor de la esperanza. Se denota por $\text{Var}(X)$.
+		
+		Propiedades de la varianza:
+		
+		\begin{itemize}
+			\item Linealidad: $\text{Var}(aX + b) = a^2\text{Var}(X)$
+			\item Constante: $\text{Var}(c) = 0$
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}
+		Ejemplo:
+		
+		Continuando con el ejemplo anterior, calculemos la varianza de $X$:
+		
+		\[
+		\text{Var}(X) = \mathbb{E}[(X - \mathbb{E}[X])^2]
+		\]
+		
+		Calculamos primero $(X - \mathbb{E}[X])^2$:
+		
+		\[
+		(X - \mathbb{E}[X])^2 =
+		\begin{cases}
+			\left(0 - \frac{5}{6}\right)^2 = \frac{25}{36}, & \text{si } X = 0 \\
+			\left(1 - \frac{5}{6}\right)^2 = \frac{1}{36}, & \text{si } X = 1 \\
+			\left(2 - \frac{5}{6}\right)^2 = \frac{1}{36}, & \text{si } X = 2 \\
+			0, & \text{en otros casos}
+		\end{cases}
+		\]
+		
+		Por lo tanto:
+		
+		\[
+		\text{Var}(X) = \frac{1}{2} \cdot \frac{25}{36} + \frac{1}{6} \cdot \frac{1}{36} + \frac{1}{3} \cdot \frac{1}{36} = \frac{11}{36}
+		\]
+	\end{frame}
+	
+	\begin{frame}{Covarianza de dos Variables Aleatorias}
+		\frametitle{Covarianza}
+		
+		La covarianza entre dos variables aleatorias mide la relación lineal entre ellas. Se denota por $\text{Cov}(X, Y)=\mathbb{E}\left[(X-\mathbb{E}\left[X\right])(Y-\mathbb{E}\left[Y\right])\right]$.
+		
+		Propiedades de la covarianza:
+		
+		\begin{itemize}
+			\item Linealidad: $\text{Cov}(aX + b, cW + d) = ac \cdot \text{Cov}(X, W)$
+			\item Simetría: $\text{Cov}(X, Y) = \text{Cov}(Y, X)$
+		\end{itemize}
+		
+	\end{frame}
+
+	\begin{frame}
+		\frametitle{Covarianza de dos Variables Aleatorias}
+		
+		\begin{figure}[h]
+			\centering
+			\includegraphics[width=0.6\textwidth]{covariance_plot.png}
+			\caption{Matriz de Covarianza entre las variables X e Y.}
+		\end{figure}
+		
+	\end{frame}
+	
+		\begin{frame}
+		\frametitle{Ejercicio}
+		Sean $X,Y$ dos variables aleatorias tales que $Cov(X,Y)=0$, ¿Podemos afirmar que $X \bot Y$?
+	\end{frame}
+	\begin{frame}
+		\frametitle{Solución}
+		Consideremos a la variable aleatoria $X$ cuya función de densidad es la siguiente:
+		\[
+		f_X(x) =
+		\begin{cases}
+			\frac{1}{3}, & \text{si} X = 1 \\
+			\frac{1}{3}, & \text{si } X = 0 \\
+			\frac{1}{3}, & \text{si } X = -1 \\
+			0, & \text{en otros casos}
+		\end{cases}
+		\]
+		Definamos a la variable aleatoria $Y = X^{2}$, al ser $Y= g(x)$ una función de $X$, es evidente que $(X,Y)$ no son independientes, sin embargo:
+		\begin{center}
+			$Cov(X,Y) = \mathbb{E}[XY]-\mathbb{E}[X]\mathbb{E}[Y] = 0$
+		\end{center}
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Funciones de distribución de probabilidad, media y varianza}
+		
+		\begin{table}[ht]
+			\centering
+			\begin{tabular}{cccc}
+				Distribución & Función de Distribución & Media ($\mu$) & Varianza ($\sigma^2$) \\
+				\hline
+				Binomial & $P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$ & $np$ & $np(1-p)$ \\
+				Poisson & $P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}$ & $\lambda$ & $\lambda$ \\
+				Normal & $f(x) = \frac{1}{\sigma \sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$ & $\mu$ & $\sigma^2$ \\
+				Exponencial & $f(x) = \lambda e^{-\lambda x}$ & $\frac{1}{\lambda}$ & $\frac{1}{\lambda^2}$ \\
+				Uniforme & $f(x) = \frac{1}{b-a}$ & $\frac{a+b}{2}$ & $\frac{(b-a)^2}{12}$ \\
+			\end{tabular}
+					\caption{Resumen de distribuciones}
+		\label{tab:distribuciones}
+		\end{table}
+		
+	\end{frame}
+
+	
+
+	
+	\begin{frame}
+		\frametitle{Introducción a la teoría de la información}
+		\begin{itemize}
+			\item La teoría de la información es un área de las matemáticas que se ocupa del estudio cuantitativo de la información y la comunicación.
+			\item Claude Shannon es considerado el padre de la teoría de la información debido a sus trabajos pioneros en este campo.
+			\item Dos conceptos fundamentales son la entropía y la divergencia.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Lema de Shannon}
+		\begin{block}{Lema de Shannon}
+			Dada una fuente de información con alfabeto $\mathcal{X}$ y probabilidades $P(x)$ para cada símbolo $x \in \mathcal{X}$, la longitud promedio $L$ de una codificación libre de prefijos satisface:
+			\[ L \geq H(P), \]
+			donde $H(P)$ es la entropía de la fuente definida como:
+			\[ H(P) = -\sum_{x \in \mathcal{X}} P(x) \log P(x). \]
+		\end{block}
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Entropía en Teoría de la Información}
+		
+		\begin{block}{Definición de Entropía}
+			La entropía es una medida de la incertidumbre o sorpresa asociada a una fuente de información.
+		\end{block}
+		
+		\begin{example}
+			Supongamos que tenemos una carrera de caballos con los siguientes cuatro caballos: A, B, C y D. ¿Cómo se distribuyen las probabilidades de que ganen?
+		\end{example}
+		
+		\begin{itemize}
+			\item $P(\text{Caballo A gana}) = 0.4$
+			\item $P(\text{Caballo B gana}) = 0.3$
+			\item $P(\text{Caballo C gana}) = 0.2$
+			\item $P(\text{Caballo D gana}) = 0.1$
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Entropía en Teoría de la Información}
+		
+		\begin{block}{Cálculo de la Entropía}
+			La entropía de la carrera de caballos se calcula como:
+			\[ H = -\sum_{i=1}^{4} P(\text{Caballo } i \text{ gana}) \log_2 P(\text{Caballo } i \text{ gana}) \]
+		\end{block}
+		
+		\begin{itemize}
+			\item $H = -(0.4 \log_2 0.4 + 0.3 \log_2 0.3 + 0.2 \log_2 0.2 + 0.1 \log_2 0.1)$
+			\item $H \approx 1.8464$ bits
+		\end{itemize}
+		
+		\begin{block}{Interpretación}
+			La entropía de la carrera de caballos es aproximadamente 1.8464 bits. Cuanto mayor sea la entropía, mayor es la incertidumbre en el resultado de la carrera.
+		\end{block}
+		
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Entropía}
+		\begin{itemize}
+			\item La entropía mide la incertidumbre o el grado de "desorden" en una fuente de información.
+			\item Si todos los símbolos son equiprobables, la entropía es máxima y la fuente es más incierta.
+			\item Si la probabilidad de un símbolo es cercana a 1, la entropía es mínima y la fuente es más determinista.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Entropía (cont.)}
+		\begin{block}{Entropía de una fuente discreta}
+			Dada una fuente de información con alfabeto $\mathcal{X}$ y probabilidades $P(x)$ para cada símbolo $x \in \mathcal{X}$, la entropía $H(P)$ se calcula como:
+			\[ H(P) = -\sum_{x \in \mathcal{X}} P(x) \log P(x). \]
+		\end{block}
+ 	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Divergencia}
+		\begin{itemize}
+			\item La divergencia mide la diferencia entre dos distribuciones de probabilidad.
+			\item Es una medida de la "distancia" entre dos fuentes de información o dos distribuciones.
+			\item La divergencia de Kullback-Leibler (KL) es una de las más utilizadas en teoría de la información.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Divergencia (cont.)}
+		\begin{block}{Divergencia de Kullback-Leibler (KL)}
+			Dadas dos distribuciones de probabilidad $P$ y $Q$ en el mismo alfabeto $\mathcal{X}$, la divergencia de KL de $P$ con respecto a $Q$ se calcula como:
+			\[ D_{\text{KL}}(P \parallel Q) = \sum_{x \in \mathcal{X}} P(x) \log \frac{P(x)}{Q(x)}. \]
+		\end{block}
+	\end{frame}
+	
+\begin{frame}
+	\frametitle{Divergencia de Kullback-Leibler (KL)}
+	
+	\begin{example}
+		Supongamos que tenemos un dado no equitativo con las siguientes probabilidades para cada cara:
+		\begin{align*}
+			P(\text{Cara 1}) &= 0.2 \\
+			P(\text{Cara 2}) &= 0.3 \\
+			P(\text{Cara 3}) &= 0.1 \\
+			P(\text{Cara 4}) &= 0.15 \\
+			P(\text{Cara 5}) &= 0.1 \\
+			P(\text{Cara 6}) &= 0.15
+		\end{align*}
+		¿Cuál es la divergencia KL entre esta distribución y un dado justo?
+	\end{example}
+	
+\end{frame}
+
+\begin{frame}
+	\frametitle{Divergencia de Kullback-Leibler (KL)}
+	
+	\begin{block}{Cálculo de la Divergencia KL}
+		La distribución del dado justo es:
+		\[ Q(\text{Cara } i) = \frac{1}{6} \text{ para } i = 1, 2, 3, 4, 5, 6 \]
+		
+		La divergencia KL se calcula como:
+		\[ D_{\text{KL}}(P \parallel Q) = \sum_{i=1}^{6} P(\text{Cara } i) \log \frac{P(\text{Cara } i)}{Q(\text{Cara } i)} \]
+	\end{block}
+	
+	\begin{itemize}
+		\item $D_{\text{KL}}(P \parallel Q) = 0.0682$ bits
+	\end{itemize}
+\end{frame}
+	\begin{frame}
+		\begin{block}{Interpretación}
+			La divergencia KL entre la distribución del dado no equitativo y el dado justo es de aproximadamente 0.0682 bits. Esto indica que la distribución del dado no equitativo es ligeramente diferente de la distribución del dado justo.
+		\end{block}
+	\end{frame}
+	
+
+	
+	\begin{frame}
+		\frametitle{Resumen}
+		\begin{itemize}
+			\item La teoría de la información es fundamental para el estudio cuantitativo de la información y la comunicación.
+			\item El lema de Shannon establece una cota inferior para la longitud promedio de una codificación eficiente.
+			\item La entropía mide la incertidumbre o el desorden en una fuente de información.
+			\item La divergencia mide la diferencia entre dos distribuciones de probabilidad.
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}
+		\frametitle{Introducción}
+		
+		\begin{block}{Definición de Estadística Descriptiva}
+			La estadística descriptiva es una rama de la estadística que se enfoca en la recopilación, organización, resumen y presentación de datos para obtener una comprensión clara y concisa de los mismos.
+		\end{block}
+		
+		\begin{itemize}
+			\item Proporciona una descripción de los datos sin realizar inferencias sobre una población más amplia.
+			\item Utiliza herramientas gráficas y medidas numéricas para resumir y visualizar los datos.
+			\item Es el primer paso para analizar y comprender un conjunto de datos antes de aplicar métodos de inferencia estadística.
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Tipos de Datos}
+		
+		\begin{itemize}
+			\item \textbf{Datos Cualitativos}: Describen atributos o características que no se pueden medir numéricamente, como el color de ojos o el estado civil.
+			\item \textbf{Datos Cuantitativos}: Representan cantidades y se pueden medir numéricamente, como la edad, el peso o la altura.
+		\end{itemize}
+		
+		\begin{block}{Tipos de Datos Cuantitativos}
+			\begin{itemize}
+				\item \textbf{Datos Continuos}: Pueden tomar cualquier valor dentro de un rango, como la altura de una persona.
+				\item \textbf{Datos Discretos}: Solo pueden tomar valores específicos, como el número de hijos que tiene una familia.
+			\end{itemize}
+		\end{block}
+		
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Medidas de Tendencia Central}
+		
+		\begin{block}{Media Aritmética}
+			La media aritmética es la suma de todos los valores dividida por el número de observaciones.
+			\[ \text{Media} = \frac{\sum_{i=1}^{n} x_i}{n} \]
+		\end{block}
+		
+		\begin{block}{Mediana}
+			La mediana es el valor que separa la mitad superior de la mitad inferior de un conjunto de datos ordenado.
+		\end{block}
+		
+	\end{frame}
+
+	\begin{frame}
+			\begin{block}{Moda}
+			La moda es el valor que ocurre con mayor frecuencia en un conjunto de datos.
+		\end{block}
+		
+		
+		\begin{itemize}
+			\item La media es sensible a valores atípicos, mientras que la mediana y la moda son más robustas en ese sentido.
+			\item La mediana es preferible cuando los datos están sesgados o tienen valores extremos.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Medidas de Dispersión}
+		
+		\begin{block}{Rango}
+			El rango es la diferencia entre el valor máximo y el valor mínimo de un conjunto de datos.
+			\[ \text{Rango} = \text{Valor máximo} - \text{Valor mínimo} \]
+		\end{block}
+		
+		\begin{block}{Desviación Estándar}
+			La desviación estándar es una medida de cuánto se dispersan los datos con respecto a la media.
+			\[ \text{Desviación estándar} = \sqrt{\frac{\sum_{i=1}^{n} (x_i - \text{Media})^2}{n}} \]
+		\end{block}
+		
+	\end{frame}
+	
+	\begin{frame}
+				\begin{block}{Varianza}
+			La varianza es el cuadrado de la desviación estándar y representa la dispersión promedio de los datos.
+			\[ \text{Varianza} = \frac{\sum_{i=1}^{n} (x_i - \text{Media})^2}{n} \]
+		\end{block}
+		
+		\begin{itemize}
+			\item La desviación estándar y la varianza cuantifican la dispersión de los datos.
+			\item Cuanto mayor sea la desviación estándar o la varianza, más dispersos están los datos alrededor de la media.
+			\item La varianza tiene unidades al cuadrado, mientras que la desviación estándar tiene las mismas unidades que los datos originales.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Representación Gráfica}
+		
+		\begin{itemize}
+			\item \textbf{Diagrama de Barras}: Representa datos cualitativos o cuantitativos discretos.
+			\item \textbf{Histograma}: Representa datos cuantitativos continuos en intervalos.
+			\item \textbf{Diagrama de Boxplot)}: Representa la distribución de datos mediante cuartiles y outliers.
+		\end{itemize}
+		\begin{figure}[htbp]
+			\centering
+			\begin{minipage}[b]{0.45\linewidth}
+				\includegraphics[width=\textwidth]{histogram.png}
+				\caption{Histograma}
+			\end{minipage}
+			\hfill
+			\begin{minipage}[b]{0.45\linewidth}
+				\includegraphics[width=\textwidth]{boxplot.png}
+				\caption{Boxplot}
+			\end{minipage}
+		\end{figure}
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Estadística Inferencial}
+		
+		\begin{block}{Definición de Estadística Inferencial}
+			La estadística inferencial es una rama de la estadística que se centra en hacer inferencias o predicciones sobre una población basándose en una muestra representativa de datos.
+		\end{block}
+		
+		\begin{itemize}
+			\item Ayuda a tomar decisiones y hacer predicciones sobre una población más grande utilizando información limitada de una muestra.
+			\item Se basa en el principio de que una muestra aleatoria bien seleccionada puede proporcionar información sobre toda la población.
+			\item Permite estimar parámetros desconocidos, probar hipótesis y hacer predicciones basadas en los datos observados.
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Muestra y Población}
+		
+		\begin{block}{Definiciones}
+			\begin{itemize}
+				\item \textbf{Población}: Es el conjunto completo de elementos o individuos que estamos estudiando y sobre los cuales queremos hacer inferencias.
+				\item \textbf{Muestra}: Es un subconjunto de la población que se selecciona para obtener información y hacer inferencias sobre la población en su conjunto.
+			\end{itemize}
+		\end{block}
+		
+		\begin{itemize}
+			\item La elección de una muestra representativa es fundamental para que las conclusiones sean válidas para toda la población.
+			\item La estadística inferencial utiliza técnicas como el muestreo aleatorio y el diseño de experimentos para seleccionar muestras representativas.
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Estimación de Parámetros}
+		
+		\begin{block}{Definición de Parámetros}
+			Los parámetros son características numéricas desconocidas de una población que queremos estimar a partir de una muestra.
+		\end{block}
+		
+		\begin{itemize}
+			\item Por ejemplo, la media, la proporción, la varianza, etc., son parámetros que pueden describir una población.
+			\item La estadística inferencial utiliza estadísticos muestrales (por ejemplo, la media muestral, la proporción muestral) para estimar estos parámetros.
+			\item Los intervalos de confianza son una herramienta común para estimar un parámetro desconocido con un nivel de confianza determinado.
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Pruebas de Hipótesis}
+		
+		\begin{block}{Definición de Hipótesis}
+			Una hipótesis es una afirmación o suposición sobre una característica de la población que queremos probar utilizando datos de una muestra.
+		\end{block}
+		
+		\begin{itemize}
+			\item La estadística inferencial permite evaluar si hay evidencia suficiente en los datos para rechazar o no rechazar una hipótesis.
+			\item Las pruebas de hipótesis implican establecer una hipótesis nula (H0) y una hipótesis alternativa (H1).
+			\item Se toma una decisión basada en el valor p (probabilidad) obtenido en la prueba, y se establece un nivel de significancia para la toma de decisiones.
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Predicción y Regresión}
+		
+		\begin{block}{Definiciones}
+			\begin{itemize}
+				\item \textbf{Predicción}: Consiste en hacer estimaciones o proyecciones futuras basadas en patrones y tendencias observados en los datos.
+				\item \textbf{Regresión}: Es una técnica que busca encontrar la relación entre una variable dependiente y una o más variables independientes.
+			\end{itemize}
+		\end{block}
+		
+		\begin{itemize}
+			\item La regresión lineal es una técnica común para modelar la relación entre variables numéricas.
+			\item La estadística inferencial se utiliza para evaluar la precisión de las predicciones y la significancia de las relaciones encontradas.
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Introducción}
+		
+		\begin{block}{Definición de Máxima Verosimilitud}
+			El método de máxima verosimilitud es una técnica estadística que se utiliza para estimar los parámetros de un modelo estadístico utilizando la función de verosimilitud.
+		\end{block}
+		
+		\begin{itemize}
+			\item La idea principal es encontrar los valores de los parámetros que maximicen la probabilidad de obtener los datos observados bajo el modelo.
+			\item Es uno de los métodos de estimación más utilizados y tiene propiedades deseables, como la consistencia y la eficiencia asintótica.
+			\item El método de máxima verosimilitud es ampliamente aplicado en inferencia estadística y en el campo del aprendizaje automático.
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Función de Verosimilitud}
+		
+		\begin{block}{Definición de Verosimilitud}
+			La función de verosimilitud, denotada como $L(\theta | x)$, representa la probabilidad de observar los datos $x$ bajo un conjunto de parámetros $\theta$ del modelo estadístico.
+		\end{block}
+		
+		\begin{itemize}
+			\item Para datos independientes e idénticamente distribuidos, la función de verosimilitud es el producto de las densidades o probabilidades individuales de cada dato.
+			\[ L(\theta | x) = f(x_1;\theta) \times f(x_2;\theta) \times \ldots \times f(x_n;\theta) \]
+			\item El objetivo es encontrar el valor de $\theta$ que maximice $L(\theta | x)$, es decir, el valor que hace que los datos observados sean más probables bajo el modelo.
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Ejemplo 1: Distribución Normal}
+		
+		\begin{block}{Ejemplo}
+			Supongamos que tenemos una muestra de datos que sigue una distribución normal con media desconocida $\mu$ y varianza conocida $\sigma^2$. Queremos estimar $\mu$ utilizando el método de máxima verosimilitud.
+		\end{block}			
+	\end{frame}
+
+	\begin{frame}
+			\begin{itemize}
+			\item La función de verosimilitud para una muestra de datos $x_1, x_2, \ldots, x_n$ de una distribución normal es:
+			\[ L(\mu | x) = \prod_{i=1}^{n} \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x_i - \mu)^2}{2\sigma^2}} \]
+			\item Para maximizar $L(\mu | x)$, se puede demostrar que el estimador de máxima verosimilitud para $\mu$ es la media muestral: $\hat{\mu} = \frac{1}{n} \sum_{i=1}^{n} x_i$.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Ejemplo 2: Regresión Lineal}
+		
+			\begin{block}{Mínimos Cuadrados}
+			El método de mínimos cuadrados es una técnica para encontrar la mejor aproximación lineal a un conjunto de datos. Busca minimizar la suma de los cuadrados de las diferencias entre los valores observados y los valores predichos por el modelo lineal.
+		\end{block}
+		
+		\begin{block}{Ejemplo}
+			Consideremos un conjunto de datos $(x_1, y_1), (x_2, y_2), \ldots, (x_n, y_n)$ y queremos ajustar un modelo de regresión lineal $\widehat{y} = \beta_0 + \beta_1 x$ a los datos utilizando el método de máxima verosimilitud $y = \beta_0 + \beta_1 x + \epsilon_i$.
+		\end{block}		
+		
+	\end{frame}
+
+	\begin{frame}
+			\begin{itemize}
+			\item Suponemos que los errores de regresión $\epsilon_i$ siguen una distribución normal con media cero y varianza $\sigma^2$ ($\epsilon_i \sim N(0,\sigma^2$)).
+			\item La función de verosimilitud para el modelo de regresión lineal es:
+			\[ L(\beta_0, \beta_1, \sigma^2 | x, y) = \prod_{i=1}^{n} \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(y_i - (\beta_0 + \beta_1 x_i))^2}{2\sigma^2}} \]
+			\item Se busca maximizar $L(\beta_0, \beta_1, \sigma^2 | x, y)$ para obtener los estimadores de máxima verosimilitud $\hat{\beta_0}$, $\hat{\beta_1}$ y $\hat{\sigma}^2$.
+		\end{itemize}
+	\end{frame}
+	
+	
+	\begin{frame}
+		\frametitle{Método de Mínimos Cuadrados y Máxima Verosimilitud}
+		
+
+		
+		\begin{block}{Máxima Verosimilitud}
+			El método de máxima verosimilitud es una técnica para estimar los parámetros de un modelo estadístico. Busca encontrar los valores de los parámetros que maximizan la probabilidad de observar los datos bajo el modelo.
+		\end{block}
+		
+		\begin{alertblock}{Relación entre Mínimos Cuadrados y Máxima Verosimilitud}
+			Se puede demostrar que, bajo ciertas condiciones, la minimización de la suma de los cuadrados de las diferencias en el método de mínimos cuadrados es equivalente a la maximización de la función de máxima verosimilitud en un modelo lineal con errores normales.
+		\end{alertblock}
+		
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Ejemplo 3: Dados Cargados}
+		
+		\begin{block}{Ejemplo}
+			Supongamos que tenemos un dado que puede estar cargado, es decir, la probabilidad de obtener cada número no es la misma. Queremos estimar las probabilidades de cada número utilizando el método de máxima verosimilitud.
+		\end{block}		
+		
+	\end{frame}
+
+	\begin{frame}
+			\begin{itemize}
+			\item Sea $p_i$ la probabilidad de obtener el número $i$ en un lanzamiento del dado. Suponemos que los lanzamientos son independientes.
+			\item La función de verosimilitud para $n$ lanzamientos del dado con resultados $x_1, x_2, \ldots, x_n$ es:
+			\[ L(\mathbf{p} | x) = \prod_{i=1}^{n} p_{x_i} \]
+			\item Para maximizar $L(\mathbf{p} | x)$, sujeto a la restricción de que $\sum_{i=1}^{6} p_i = 1$, se puede demostrar que los estimadores de máxima verosimilitud para $p_i$ son las frecuencias relativas de cada número en la muestra.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Conclusiones}
+		
+		\begin{itemize}
+			\item El método de máxima verosimilitud es una poderosa técnica de estimación de parámetros en estadística.
+			\item Se basa en encontrar los valores de los parámetros que hacen que los datos observados sean más probables bajo el modelo.
+			\item Se aplica en una amplia variedad de situaciones, como estimación de parámetros, ajuste de modelos, clasificación y más.
+			\item Los estimadores de máxima verosimilitud tienen buenas propiedades asintóticas y son consistentes y eficientes bajo ciertas condiciones.
+		\end{itemize}
+		
+	\end{frame}
+	
+
+\end{document}
